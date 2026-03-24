@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Cours{% endblock %}
+{% block content %}
+{% from 'components/pagination.html' import render_pagination %}
+<style>
+    /* Styles modernes identiques aux autres pages */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+    .glass-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+    .table-container {
+        overflow-x: auto;
+        border-radius: 1.5rem;
+    }
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    .modern-table th {
+        background: #f9fafb;
+        padding: 1rem 1.2rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #4b5563;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+    }
+    .modern-table td {
+        padding: 1rem 1.2rem;
+        border-bottom: 1px solid #f0f2f5;
+        color: #1f2937;
+        transition: background 0.2s;
+    }
+    .modern-table tr:hover td {
+        background: #fef9ff;
+    }
+    .badge-status {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .badge-active {
+        background: #dcfce7;
+        color: #166534;
+    }
+    .badge-canceled {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+    .action-icons a {
+        margin: 0 0.4rem;
+        font-size: 1.1rem;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+    .action-icons a:hover {
+        transform: scale(1.1);
+    }
+    .search-input {
+        background: white;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s;
+        border-radius: 0.75rem 0 0 0.75rem;
+    }
+    .search-input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        outline: none;
+    }
+    .btn-primary {
+        background: linear-gradient(105deg, #4f46e5 0%, #7c3aed 100%);
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.3);
+    }
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.4);
+    }
+    .btn-outline-light {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(4px);
+        transition: all 0.2s;
+    }
+    .btn-outline-light:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+    }
+    .pagination-wrapper {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(4px);
+        border-radius: 1.2rem;
+        padding: 0.75rem;
+        margin: 1rem 1.5rem 1.5rem 1.5rem;
+    }
+    .rating-star {
+        color: #fbbf24;
+        margin-right: 0.2rem;
+    }
+</style>
+
+<div class="max-w-7xl mx-auto my-8">
+    <div class="glass-card">
+        <!-- En-tête -->
+        <div class="bg-gradient-to-r from-indigo-600/80 to-indigo-800/80 backdrop-blur-sm px-6 py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2 rounded-xl">
+                        <i class="fas fa-book text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Cours</h2>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="{{ url_for('courses.create') }}" 
+                       class="inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-xl transition">
+                        <i class="fas fa-plus"></i> Nouveau cours
+                    </a>
+                    <form action="{{ url_for('courses.list') }}" method="GET" class="flex">
+                        <input type="text" name="q" placeholder="Rechercher..." value="{{ query or '' }}"
+                               class="search-input rounded-l-xl px-4 py-2 focus:outline-none">
+                        <button type="submit" 
+                                class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-r-xl transition">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau des cours -->
+        <div class="table-container">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Enseignant</th>
+                        <th>Classe</th>
+                        <th>Date & Heure</th>
+                        <th>Salle / Mode</th>
+                        <th>Note Moyenne</th>
+                        <th class="text-center">Statut</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td class="font-medium">{{ course.title }}</td>
+                        <td>{{ course.teacher_name }}</td>
+                        <td>{{ course.class_name }}</td>
+                        <td>{{ course.start_datetime.strftime('%d/%m/%Y %H:%M') }} ({{ course.duration }} min)</td>
+                        <td>
+                            {% if course.mode == 'Présentiel' %}
+                                {% if course.room_name %}
+                                    {{ course.room_name }}
+                                {% else %}
+                                    <span class="text-gray-400">Salle non définie</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-indigo-500">Distanciel</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if course.avg_rating %}
+                                <span class="font-semibold">
+                                    <i class="fas fa-star rating-star"></i> {{ course.avg_rating }}/5
+                                </span>
+                                <span class="text-xs text-gray-500">({{ course.ratings_count }} avis)</span>
+                            {% else %}
+                                <span class="text-gray-400">Aucun avis</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            {% if course.is_canceled %}
+                                <span class="badge-status badge-canceled">Annulé</span>
+                            {% else %}
+                                <span class="badge-status badge-active">Actif</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center action-icons">
+                            <a href="{{ url_for('courses.view_feedback', id=course.id) }}" class="text-purple-500 hover:text-purple-700" title="Voir avis"><i class="fas fa-comments"></i></a>
+                            <a href="{{ url_for('courses.edit', id=course.id) }}" class="text-indigo-500 hover:text-indigo-700" title="Modifier"><i class="fas fa-edit"></i></a>
+                            <a href="{{ url_for('courses.cancel', id=course.id) }}" class="text-yellow-500 hover:text-yellow-700" title="Annuler" onclick="return confirm('Annuler ce cours ?')"><i class="fas fa-ban"></i></a>
+                            <a href="{{ url_for('courses.delete', id=course.id) }}" class="text-red-500 hover:text-red-700" title="Supprimer" onclick="return confirm('Supprimer définitivement ?')"><i class="fas fa-trash-alt"></i></a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center py-8 text-gray-400">
+                            <i class="fas fa-book-open text-3xl mb-2 block"></i>
+                            Aucun cours trouvé.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper">
+            {{ render_pagination(page, total_pages, 'courses.list', {'q': query}) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

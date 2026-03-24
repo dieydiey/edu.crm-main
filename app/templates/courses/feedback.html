@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Avis pour {{ course.title }}{% endblock %}
+{% block content %}
+<style>
+    /* Styles modernes */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+    .glass-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+    .form-input {
+        transition: all 0.2s;
+        border: 1px solid #e2e8f0;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 0.75rem;
+    }
+    .form-input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        outline: none;
+        background: white;
+    }
+    .btn-submit {
+        background: linear-gradient(105deg, #4f46e5 0%, #7c3aed 100%);
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px -4px rgba(79, 70, 229, 0.3);
+    }
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.4);
+    }
+    .feedback-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(4px);
+        border-radius: 1.2rem;
+        transition: all 0.2s;
+    }
+    .feedback-card:hover {
+        background: white;
+        transform: translateX(4px);
+    }
+    .star-rating {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: #fef9c3;
+        padding: 0.25rem 0.75rem;
+        border-radius: 2rem;
+        font-weight: 600;
+        color: #854d0e;
+    }
+</style>
+
+<div class="max-w-4xl mx-auto my-8">
+    <div class="glass-card">
+        <!-- En-tête -->
+        <div class="bg-gradient-to-r from-indigo-600/80 to-indigo-800/80 backdrop-blur-sm px-6 py-5">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <i class="fas fa-star text-white text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Avis et notation</h2>
+                    <p class="text-indigo-200 text-sm mt-1">{{ course.title }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6">
+            <!-- Informations du cours -->
+            <div class="flex flex-wrap justify-between items-center mb-6 pb-4 border-b border-gray-200/50">
+                <div class="space-y-1">
+                    <p class="text-gray-600"><i class="fas fa-chalkboard-user text-indigo-400 w-5"></i> Enseignant : <span class="font-medium">{{ course.teacher_name }}</span></p>
+                    <p class="text-gray-600"><i class="fas fa-users text-indigo-400 w-5"></i> Classe : <span class="font-medium">{{ course.class_name }}</span></p>
+                </div>
+                <div class="mt-2 md:mt-0">
+                    <div class="star-rating">
+                        <i class="fas fa-star text-amber-500"></i>
+                        {% if avg_rating %}
+                            <span>{{ avg_rating }}/5</span>
+                            <span class="text-xs text-gray-500 ml-1">({{ feedback|length }} avis)</span>
+                        {% else %}
+                            <span class="text-gray-500">Pas encore d'avis</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire d'avis (si étudiant) -->
+            {% if student %}
+            <div class="mb-8">
+                <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <i class="fas fa-pen-alt text-indigo-500"></i> Laisser un avis
+                </h3>
+                <form method="POST" class="bg-white/40 rounded-2xl p-5 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Note (1 à 5)</label>
+                        <select name="rating" required class="form-input w-32 p-2">
+                            <option value="" disabled selected>Choisir</option>
+                            {% for i in range(1,6) %}
+                            <option value="{{ i }}">{{ i }} ⭐</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Commentaire (optionnel)</label>
+                        <textarea name="comment" rows="3" class="form-input w-full p-3" placeholder="Partagez votre expérience..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit text-white px-5 py-2 rounded-xl font-semibold transition shadow-md">
+                        <i class="fas fa-paper-plane mr-2"></i> Soumettre
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            <div class="mb-8 p-4 bg-amber-50 border-l-4 border-amber-400 rounded-xl text-amber-800">
+                <i class="fas fa-info-circle mr-2"></i> Seuls les étudiants peuvent laisser un avis sur ce cours.
+            </div>
+            {% endif %}
+
+            <!-- Liste des avis -->
+            <div>
+                <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <i class="fas fa-comments text-indigo-500"></i> Détails des avis
+                </h3>
+                {% if feedback %}
+                <div class="space-y-3">
+                    {% for entry in feedback %}
+                    <div class="feedback-card p-4">
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="star-rating text-sm">
+                                    <i class="fas fa-star text-amber-500"></i> {{ entry.rating }}/5
+                                </span>
+                                <span class="text-xs text-gray-500">
+                                    <i class="far fa-calendar-alt mr-1"></i> {{ entry.submitted_at }}
+                                </span>
+                            </div>
+                        </div>
+                        {% if entry.comment %}
+                        <p class="mt-2 text-gray-700">{{ entry.comment }}</p>
+                        {% else %}
+                        <p class="mt-2 text-gray-400 italic">Aucun commentaire</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-6 text-gray-400">
+                    <i class="fas fa-star-of-life text-3xl mb-2"></i>
+                    <p>Aucun avis pour le moment.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Lien retour -->
+            <div class="mt-6 pt-4 border-t border-gray-200/50 text-right">
+                <a href="{{ url_for('courses.list') }}" class="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste des cours
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

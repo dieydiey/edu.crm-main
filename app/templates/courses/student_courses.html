@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Mes cours{% endblock %}
+{% block content %}
+{% from 'components/pagination.html' import render_pagination %}
+<style>
+    /* Styles modernes identiques aux autres pages */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+    .glass-card:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+    .table-container {
+        overflow-x: auto;
+        border-radius: 1.5rem;
+    }
+    .modern-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    .modern-table th {
+        background: #f9fafb;
+        padding: 1rem 1.2rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #4b5563;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+    }
+    .modern-table td {
+        padding: 1rem 1.2rem;
+        border-bottom: 1px solid #f0f2f5;
+        color: #1f2937;
+        transition: background 0.2s;
+    }
+    .modern-table tr:hover td {
+        background: #fef9ff;
+    }
+    .pagination-wrapper {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(4px);
+        border-radius: 1.2rem;
+        padding: 0.75rem;
+        margin: 1rem 1.5rem 1.5rem 1.5rem;
+    }
+    .rating-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(79, 70, 229, 0.1);
+        padding: 0.4rem 0.9rem;
+        border-radius: 2rem;
+        font-size: 0.8rem;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+    .rating-link:hover {
+        background: #4f46e5;
+        color: white;
+        transform: translateY(-1px);
+    }
+    .rating-link:hover i {
+        color: white;
+    }
+    .rating-link i {
+        color: #fbbf24;
+        transition: 0.2s;
+    }
+</style>
+
+<div class="max-w-7xl mx-auto my-8">
+    <div class="glass-card">
+        <!-- En-tête -->
+        <div class="bg-gradient-to-r from-indigo-600/80 to-indigo-800/80 backdrop-blur-sm px-6 py-5">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2 rounded-xl">
+                    <i class="fas fa-book-open text-white text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Mes inscriptions</h2>
+                    <p class="text-indigo-200 text-sm mt-1">Les cours auxquels vous êtes inscrit(e)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tableau des cours -->
+        <div class="table-container">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Cours</th>
+                        <th>Enseignant</th>
+                        <th>Date</th>
+                        <th>Horaire</th>
+                        <th>Salle / Mode</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td class="font-medium">{{ course.title }}</td>
+                        <td>{{ course.teacher_name }}</td>
+                        <td>{{ course.start_datetime.strftime('%d/%m/%Y') }}</td>
+                        <td>{{ course.start_datetime.strftime('%H:%M') }} ({{ course.duration }} min)</td>
+                        <td>
+                            {% if course.mode == 'Présentiel' %}
+                                {{ course.room_name or 'Salle non définie' }}
+                            {% else %}
+                                <span class="text-indigo-600">Distanciel</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <a href="{{ url_for('courses.view_feedback', id=course.id) }}" 
+                               class="rating-link" title="Noter ce cours">
+                                <i class="fas fa-star"></i> Noter
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-gray-400">
+                            <i class="fas fa-book-open text-3xl mb-2 block"></i>
+                            Aucun cours trouvé.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-wrapper">
+            {{ render_pagination(page, total_pages, 'courses.list', {'q': ''}) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

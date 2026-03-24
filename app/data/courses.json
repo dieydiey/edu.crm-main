@@ -1,0 +1,178 @@
+[
+  {
+    "id": 1,
+    "title": "Business English",
+    "teacher_id": 1,
+    "class_id": 1,
+    "start_datetime": "2026-03-24T08:00:00",
+    "duration": 120,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 2,
+    "title": "Management de processus",
+    "teacher_id": 1,
+    "class_id": 2,
+    "start_datetime": "2026-03-25T16:00:00",
+    "duration": 120,
+    "mode": "Présentiel",
+    "room_id": 2,
+    "is_canceled": false
+  },
+  {
+    "id": 5,
+    "title": "Framework Python- Flask",
+    "teacher_id": 3,
+    "class_id": 3,
+    "start_datetime": "2026-03-27T12:00:00",
+    "duration": 240,
+    "mode": "Présentiel",
+    "room_id": 2,
+    "is_canceled": false
+  },
+  {
+    "id": 6,
+    "title": "Cisco",
+    "teacher_id": 2,
+    "class_id": 1,
+    "start_datetime": "2026-03-27T08:00:00",
+    "duration": 120,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 7,
+    "title": "Administration de Réseaux sous Windows Server",
+    "teacher_id": 2,
+    "class_id": 1,
+    "start_datetime": "2026-03-25T13:15:00",
+    "duration": 120,
+    "mode": "Présentiel",
+    "room_id": 1,
+    "is_canceled": false
+  },
+  {
+    "id": 8,
+    "title": "Applications Angular",
+    "teacher_id": 6,
+    "class_id": 2,
+    "start_datetime": "2026-03-26T08:00:00",
+    "duration": 120,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 9,
+    "title": "English for IT",
+    "teacher_id": 4,
+    "class_id": 1,
+    "start_datetime": "2026-03-27T15:00:00",
+    "duration": 120,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 10,
+    "title": "Fondement du droit du travail ",
+    "teacher_id": 7,
+    "class_id": 1,
+    "start_datetime": "2026-03-29T15:00:00",
+    "duration": 120,
+    "mode": "Présentiel",
+    "room_id": 3,
+    "is_canceled": false
+  },
+  {
+    "id": 11,
+    "title": "Administration de BdD sous Sql Server",
+    "teacher_id": 9,
+    "class_id": 1,
+    "start_datetime": "2026-03-30T08:00:00",
+    "duration": 240,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 12,
+    "title": "Administration de Réseaux sous Linux Server",
+    "teacher_id": 2,
+    "class_id": 1,
+    "start_datetime": "2026-03-31T13:15:00",
+    "duration": 240,
+    "mode": "Présentiel",
+    "room_id": 5,
+    "is_canceled": false
+  },
+  {
+    "id": 13,
+    "title": "Fondamentaux de la sécurité informatique",
+    "teacher_id": 10,
+    "class_id": 1,
+    "start_datetime": "2026-03-31T08:00:00",
+    "duration": 120,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 14,
+    "title": "Leadership Développement personnel & Entrepreneuriat",
+    "teacher_id": 11,
+    "class_id": 1,
+    "start_datetime": "2026-04-01T08:00:00",
+    "duration": 240,
+    "mode": "Présentiel",
+    "room_id": 3,
+    "is_canceled": false
+  },
+  {
+    "id": 15,
+    "title": "Management de projets informatiques ",
+    "teacher_id": 8,
+    "class_id": 1,
+    "start_datetime": "2026-04-01T13:15:00",
+    "duration": 240,
+    "mode": "Présentiel",
+    "room_id": 1,
+    "is_canceled": false
+  },
+  {
+    "id": 16,
+    "title": "Programmation Objet - Java",
+    "teacher_id": 6,
+    "class_id": 1,
+    "start_datetime": "2026-04-02T08:00:00",
+    "duration": 240,
+    "mode": "Présentiel",
+    "room_id": 3,
+    "is_canceled": false
+  },
+  {
+    "id": 17,
+    "title": "Programmation Web - PHP orienté objet -Framework (symfony)",
+    "teacher_id": 6,
+    "class_id": 1,
+    "start_datetime": "2026-04-03T08:00:00",
+    "duration": 120,
+    "mode": "Distanciel",
+    "room_id": null,
+    "is_canceled": false
+  },
+  {
+    "id": 18,
+    "title": "Technologies .NET (C#)",
+    "teacher_id": 6,
+    "class_id": 1,
+    "start_datetime": "2026-04-03T15:10:00",
+    "duration": 240,
+    "mode": "Présentiel",
+    "room_id": 4,
+    "is_canceled": false
+  }
+]
